@@ -1,0 +1,2 @@
+-r base.txt
+faker==40.63.0

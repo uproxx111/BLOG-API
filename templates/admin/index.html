@@ -1,0 +1,45 @@
+{% extends 'admin/base.html' %}
+
+{% load i18n unfold %}
+
+{% block title %}{% trans "Dashboard" %} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block breadcrumbs %}{% endblock %}
+
+{% block content %}
+    {% component "unfold/components/container.html" with class="flex flex-col gap-6" %}
+        {# 1. Cards #}
+        {% component "unfold/components/flex.html" with class="gap-4 flex-col lg:flex-row" %}
+            {% for card in cards %}
+                {% component "unfold/components/card.html" with class="lg:w-1/4" icon=card.icon %}
+                    {% component "unfold/components/text.html" %}{{ card.title }}{% endcomponent %}
+                    {% component "unfold/components/title.html" %}{{ card.value }}{% endcomponent %}
+                {% endcomponent %}
+            {% endfor %}
+        {% endcomponent %}
+
+        {# 2. Bar chart and 4. progress bars #}
+        {% component "unfold/components/flex.html" with class="gap-4 flex-col lg:flex-row" %}
+            {% component "unfold/components/card.html" with class="lg:w-2/3" title=_("Posts per category") %}
+                {% component "unfold/components/chart/bar.html" with data=posts_chart height=280 %}{% endcomponent %}
+            {% endcomponent %}
+
+            {% component "unfold/components/card.html" with class="lg:w-1/3" title=_("Published vs drafts") %}
+                <div class="flex flex-col gap-6">
+                    {% for item in progress %}
+                        {% component "unfold/components/progress.html" with title=item.title description=item.description value=item.value %}{% endcomponent %}
+                    {% endfor %}
+                </div>
+            {% endcomponent %}
+        {% endcomponent %}
+
+        {# 3. Table #}
+        {% component "unfold/components/card.html" with title=_("Top authors") %}
+            {% component "unfold/components/table.html" with table=authors_table card_included=1 %}{% endcomponent %}
+        {% endcomponent %}
+    {% endcomponent %}
+{% endblock %}
